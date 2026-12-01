@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+node_modules/
+webapp/dist/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.pyc
