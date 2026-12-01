@@ -1,0 +1,11 @@
+.git
+.env
+**/.env
+node_modules
+webapp/node_modules
+server/node_modules
+app
+web
+gradle
+**/*.md
+!README.md

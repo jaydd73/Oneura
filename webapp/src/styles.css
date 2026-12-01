@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --color-bg: #08080c;
+  --color-surface: #111118;
+  --color-elevated: #191922;
+  --color-fg: #e8eaf0;
+  --color-muted: #8b8d9c;
+  --color-subtle: #5c5e6e;
+  --color-accent: #5ee6f0;
+  --color-accent-fg: #041416;
+  --color-dream: #c47a8a;
+  --color-danger: #e07a7a;
+  --color-border: #ffffff14;
+}
+
+:root {
+  --shadow-border: 0 0 0 1px #ffffff14;
+  --shadow-border-hover: 0 0 0 1px #ffffff21;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes orb-breathe {
+  0%,
+  to {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes listen-pulse {
+  0%,
+  to {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes stage-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orb-core {
+  animation: 4.2s ease-in-out infinite orb-breathe;
+}
+
+.listen-dot {
+  animation: 1.2s ease-in-out infinite listen-pulse;
+}
+
+.view-enter {
+  animation: 0.25s cubic-bezier(0.22, 1, 0.36, 1) both stage-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-core,
+  .listen-dot,
+  .view-enter {
+    animation: none;
+  }
+}
